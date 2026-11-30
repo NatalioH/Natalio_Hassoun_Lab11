@@ -19,7 +19,7 @@ jobs:
             --mount "type=bind,source=$PWD,target=/lab" \
             --workdir /lab debian:bookworm bash -euo pipefail -c '
               apt-get update -qq
-              apt-get install -y --no-install-recommends gcc libc6-dev
+              apt-get install -y --no-install-recommends gcc libc6-dev xvfb xauth xterm xdotool imagemagick fonts-dejavu-core
               verify_package() {
                 dpkg-deb --info "$package"
                 dpkg-deb --contents "$package"
@@ -43,6 +43,7 @@ jobs:
                 bash scripts/build-deb.sh
                 verify_package
               } 2>&1 | tee dist/debian-native-verification.txt
+              xvfb-run -a -s "-screen 0 1500x800x24" bash scripts/capture-debian-evidence.sh
             '
       - uses: actions/upload-artifact@v4
         with:
@@ -50,4 +51,6 @@ jobs:
           path: |
             dist/helloworld_Natalio_Hassoun.deb
             dist/debian-native-verification.txt
+            dist/debian-build.png
+            dist/debian-install-and-run.png
           if-no-files-found: error
