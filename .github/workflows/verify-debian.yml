@@ -43,7 +43,7 @@ jobs:
                 bash scripts/build-deb.sh
                 verify_package
               } 2>&1 | tee dist/debian-native-verification.txt
-              xvfb-run -a -s "-screen 0 1500x800x24" bash scripts/capture-debian-evidence.sh
+              xvfb-run -a -s "-screen 0 1500x800x24 -noreset" bash scripts/capture-debian-evidence.sh
             '
       - uses: actions/upload-artifact@v4
         with:
