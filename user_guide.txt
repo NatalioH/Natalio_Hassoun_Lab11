@@ -1,0 +1,18 @@
+LAB 11 HELLO WORLD USER GUIDE
+
+On Windows, open helloworld_Natalio_Hassoun.msi to install the
+application. Open PowerShell and run:
+
+    & "$env:LOCALAPPDATA\Lab 11 Hello World\helloworld.exe"
+
+On Debian or Ubuntu (amd64), open a terminal in the package folder:
+
+    sudo dpkg -i helloworld_Natalio_Hassoun.deb
+    helloworld
+
+Both versions print this greeting and exit:
+
+    Hello, World from Natalio_Hassoun!
+
+To uninstall on Windows, select Lab 11 Hello World in Installed Apps.
+On Linux, run sudo dpkg --remove helloworld.

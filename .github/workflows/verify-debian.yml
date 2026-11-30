@@ -1,0 +1,53 @@
+name: Build and verify Debian package
+
+on: [push, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  debian:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Build and install on Debian 12
+        run: |
+          docker run --rm \
+            --mount "type=bind,source=$PWD,target=/lab" \
+            --workdir /lab debian:bookworm bash -euo pipefail -c '
+              apt-get update -qq
+              apt-get install -y --no-install-recommends gcc libc6-dev
+              verify_package() {
+                dpkg-deb --info "$package"
+                dpkg-deb --contents "$package"
+                cmp packaging/debian/control <(dpkg-deb --info "$package" control)
+                dpkg -i "$package"
+                dpkg -l helloworld
+                greeting="$(helloworld)"
+                printf "%s\n" "$greeting"
+                test "$greeting" = "Hello, World from Natalio_Hassoun!"
+                sha256sum "$package"
+              }
+              {
+                . /etc/os-release
+                echo "$PRETTY_NAME ($(dpkg --print-architecture))"
+                package=dist/helloworld_Natalio_Hassoun.deb
+                set -x
+                echo "Checking the submitted DEB"
+                verify_package
+                dpkg --remove helloworld
+                echo "Building and checking a native Debian package"
+                bash scripts/build-deb.sh
+                verify_package
+              } 2>&1 | tee dist/debian-native-verification.txt
+            '
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lab11-debian
+          path: |
+            dist/helloworld_Natalio_Hassoun.deb
+            dist/debian-native-verification.txt
+          if-no-files-found: error

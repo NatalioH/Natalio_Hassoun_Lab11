@@ -1,0 +1,27 @@
+Windows Installer verification
+
+Package: helloworld_Natalio_Hassoun.msi
+Built using WiX candle.exe and light.exe.
+WiX light.exe built the MSI, but Windows policy blocked ICE validation (LGHT1105).
+SHA-256: 083426AA5C49B259BD282912C9499CB2E06CD51B45E69716EB947DCDD61784D3
+
+Package properties read by WiX dark.exe
+Name: Lab 11 Hello World
+Version: 1.0.0
+Manufacturer: Natalio Hassoun
+Product code: {0DF523E7-FF3F-4C2E-849E-3764466CCCDE}
+Upgrade code: {23EBD52E-B178-41AA-A614-7EF37E091D4A}
+Language: 1033
+
+Installation with msiexec.exe /i helloworld_Natalio_Hassoun.msi /qb
+MSI (s) (68:E4) [13:19:53:117]: Product: Lab 11 Hello World -- Installation completed successfully.
+MSI (s) (68:E4) [13:19:53:120]: MainEngineThread is returning 0
+MSI (c) (7C:DC) [13:19:53:130]: MainEngineThread is returning 0
+
+Files in %LOCALAPPDATA%\Lab 11 Hello World
+helloworld.exe
+README.md
+user_guide.txt
+
+Output of the installed helloworld.exe
+Hello, World from Natalio_Hassoun!
